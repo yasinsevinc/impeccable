@@ -113,7 +113,15 @@ npx impeccable update
 
 Codex users should open `/hooks` after install or update and approve the project hook when prompted. Codex tracks trust by hook definition, so updates that change `.codex/hooks.json` can require approval again.
 
-### Option 2: Git Submodule
+### Option 2: Generic skills installer (skills.sh)
+
+```bash
+npx skills add pbakaus/impeccable
+```
+
+The general-purpose skills installer. It installs one shared build for every harness rather than the one compiled for yours, so you give up the provider-native command files and paths tuned to your tool. Functionally complete, just not tailored. To update later, run `npx skills update`.
+
+### Option 3: Git Submodule
 
 For teams that want to keep Impeccable vendored and updated through Git, add this repo as a submodule and link the compiled provider build into your harness folders:
 
@@ -133,7 +141,7 @@ git submodule update --remote .impeccable
 npx impeccable link --source=.impeccable --providers=claude,cursor
 ```
 
-### Option 3: Plugin install
+### Option 4: Plugin install
 
 **Claude Code:**
 ```bash
@@ -149,11 +157,11 @@ grok plugin install pbakaus/impeccable --trust
 
 > Grok Build only. Then run `/impeccable init` in a Grok session.
 
-### Option 4: Download from Website
+### Option 5: Download from Website
 
 Visit [impeccable.style](https://impeccable.style), download the ZIP for your tool, and extract to your project.
 
-### Option 5: Copy from Repository
+### Option 6: Copy from Repository
 
 **Cursor:**
 ```bash
